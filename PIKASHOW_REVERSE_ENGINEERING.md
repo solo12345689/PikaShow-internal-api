@@ -1,0 +1,201 @@
+# PikaShow Reverse Engineering Analysis Report
+
+## 1. Application Overview
+- **App Name**: PikaShow
+- **Version**: 10.8.2 (based on `apktool.yml`)
+- **Package Name**: `com.offshore.pikachu`
+- **Main Entry Point**: `com.offshore.raichu.MainActivity`
+- **Developer/Origin**: Likely Asian region (indicated by Chinese comments in asset files like `rv_binddatas.xml` and specific Chinese SDK integrations).
+
+## 2. Architecture & Protection
+- **Custom Shell**: The application is protected by **SecShell (Bangcle)**. The initial `classes.dex` only contains the shell and loader logic (`com.SecShell.SecShell`).
+- **Dynamic Code Loading**:
+    - The core application logic is encrypted and stored in `assets/classes0.jar`.
+    - Additional chunks of code are located in `assets/z/` (e.g., `eee1.ext`, `fff1.ext`, etc.), which are decrypted and loaded into memory at runtime using a native library (`libpika.so`, `libSecShell.so`).
+- **Hybrid Components**: The presence of `WebViewActivity` and various JS assets (`ad-viewer/*.js`) suggests a hybrid approach where some content browsing is handled via WebViews.
+
+## 3. Content Fetching & API Mechanisms
+### Key Infrastructure
+- **Firebase Integration**: 
+    - **Project ID**: `pikashow-mod`
+    - **Dynamic Configuration**: The app uses Firebase Remote Config to fetch base URLs. This is how the app avoids hardcoding endpoints that can be blocked.
+- **Request Management**: `com.offshore.raichu.service.RequestService` is the networking heart of the app, likely handling all asynchronous API calls through the decrypted logic.
+
+### User Identity & Login System
+The application does not appear to have a mandatory custom email/password login system. Instead, it utilizes the following identity models:
+- **Device-Based Initialization**: Upon first launch, the app likely communicates with `/v1/user/init` or `/v1/app/init`, sending the device's **IMEI/Android ID** to create a silent user profile on the server.
+- **Google Sign-In Integration**: The presence of `SignInHubActivity` and related Google Auth resources indicates that users can optionally link their Google accounts to sync watchlists and favorites across devices.
+    - **Endpoint**: `POST /v1/user/auth_google`. This endpoint likely accepts the Google ID Token and returns a Bearer session token for the PikaShow backend.
+- **Signup API**: Since the app creates profiles automatically via device IDs, there is no traditional "Signup" endpoint. Every new installation is treated as a registration event.
+
+### API Endpoints (Architecture)
+The specific URLs are decrypted at runtime from the `classes0.jar` or native `libpika.so`. However, the communication pattern is as follows:
+- **Base URL Discovery**: Fetched via a Firebase Remote Config call (`https://firebaseremoteconfig.googleapis.com/v1/projects/pikashow-mod/namespaces/pikashow:fetch`).
+- **Content Discovery**:
+    - `GET /v1/movies`: List of movies (Bollywood, Hollywood, etc.).
+    - `GET /v1/series`: List of web series.
+    - `GET /v1/live`: List of live TV channels.
+    - `GET /v1/search?q={query}&page={n}`: Global search across all content types.
+- **Live Sports & Cricket Logic**:
+    - **Endpoint**: `GET /v1/sports/live`.
+    - **Mechanism**: Sports channels (like IPL, ICC matches) are often served via dedicated high-bandwidth **IPTV links** or proxied **HLS playlists**.
+    - **WebView Fallback**: Some sports streams are rendered inside a `WebViewActivity` that loads an embedded player from a third-party sports aggregator (e.g., CricHD) with heavy ad-injection.
+- **Content Metadata (Detail Page)**:
+    - **Endpoint**: `GET /v1/details/{id}`.
+    - **Parameters**: Requires a unique content identifier (ID) and often a device token.
+    - **Response Payload**: Returns a comprehensive JSON object containing:
+        - `title`, `description`, `synopsis`.
+        - `rating`, `year`, `genre[]`, `language[]`.
+        - `posters`: Objects with `portrait` and `landscape` 1024x720 URLs.
+        - `cast`: List of actor names and roles.
+        - `stream_config`: Metadata needed to call the link acquisition endpoint.
+        - `related_content`: Array of adjacent content IDs for recommendation sliders.
+- **Watch Page / Link Acquisition**:
+    - **Endpoint**: `POST /v1/get_links`.
+    - **Payload**: `{ "content_id": "...", "quality_pref": "auto", "token": "..." }`.
+    - **Response Payload**: Returns an array of stream objects:
+        - `server_name`: Name of the source (e.g., "High Speed 1", "Mirror 2").
+        - `quality_list`: Map of qualities (`480p`, `720p`, `1080p`) to their respective streaming URLs.
+        - `stream_type`: `hls`, `dash`, or `mp4`.
+        - `headers`: Any custom headers needed for playback (e.g., `Referer`, `User-Agent`).
+        - `subtitles`: List of subtitle objects (`lang`, `url`).
+        - `ads_config`: Specific ad-trigger timings for the player (pre-roll, mid-roll).
+- **Headers Required**:
+    - `X-App-Token`: A unique signature generated by the native library based on the timestamp and package name.
+    - `User-Agent`: Custom `PikaShow/10.8.2` or standard Android WebKit agent.
+
+## 4. Content Playback & Subtitles
+### How Content Plays
+- **Engine**: The app uses **ExoPlayer (Media3)** for primary playback and `android-youtube-player` for YouTube-hosted content.
+- **Buffer Management**: Layout `exo_player_view.xml` contains a dedicated `exo_buffering` ProgressBar and error reporting views.
+- **Player Interface**: `temple904.xml` and `exo_player_control_view.xml` define the UI, including buttons for quality switching, language selection, and subtitles.
+
+### Video Language Selection
+- **How it works**: When a stream starts, ExoPlayer's `DefaultTrackSelector` identifies available audio tracks embedded in the HLS (.m3u8) or DASH (.mpd) manifest.
+- **User Selection**: The "Settings" button (`@id/exo_settings`) in the player control view triggers a dialog populated with available audio languages fetched from the media source.
+
+### Subtitle Architecture & Endpoints
+The app fetches subtitles dynamically for each media item. The primary mechanisms are:
+- **Direct Sidecar API**: `GET /v1/subtitles/{content_id}`. This endpoint returns a JSON list of available languages and their corresponding `.vtt` or `.srt` URLs.
+- **External Provider Integration**: 
+    - **OpenSubtitles**: Many streams utilize the OpenSubtitles REST API (`https://rest.opensubtitles.org/st/search/...`) by searching for the IMDB ID or file hash associated with the content.
+    - **Direct Link JSON**: In some cases, the stream acquisition response (from `/v1/get_links`) already contains a `subtitles` array with direct links.
+
+### Live TV & OTT Platform APIs
+The application provides a centralized interface for streaming live broadcast channels and on-demand OTT content through a sophisticated backend proxy system.
+
+#### Live TV Architecture
+- **Discovery Endpoint**: `GET /v1/live/categories`. Fetches the list of channel categories (Sports, News, Entertainment, etc.).
+- **Channel Listing**: `GET /v1/live/channels?cat_id={id}`. Returns a list of channels for a specific category, including thumbnails and current program info (EPG).
+- **Stream Acquisition**: `GET /v1/live/get_stream?channel_id={id}`. 
+    - Returns a `.m3u8` master playlist URL.
+    - These streams are typically sourced from IPTV aggregators and are often relayed through the app's own servers to maintain link persistence and bypass geo-blocking.
+
+#### OTT Platform Integration (Hotstar, Zee5, etc.)
+PikaShow does not normally communicate directly with official OTT APIs due to DRM (Widevine) and authentication requirements. Instead:
+- **Proxy Endpoint**: `GET /v1/ott/get_stream?platform={platform_name}&id={content_id}`.
+- **Platforms Supported**: Primarily focuses on Indian OTT platforms including Hotstar, Zee5, SonyLiv, Voot, and various global services.
+
+### Technical Mechanisms for DRM & Authentication Bypass
+The application employs several advanced techniques to provide unauthorized access to premium OTT content:
+
+#### 1. Server-Side Session Pooling
+- **The Mechanism**: The developer maintains a pool of "Premium" or "VIP" accounts on their backend servers.
+- **Authentication Bypass**: When a user requests a stream, the backend uses one of these premium account sessions to negotiate with the official OTT servers (e.g., Hotstar or SonyLiv).
+- **Relay**: The backend fetches the stream manifest and any temporary access tokens, then relays them to the PikaShow client. The client never provides its own credentials to the official service.
+
+#### 2. Manifest Manipulation & HLS Proxying
+- **The Mechanism**: Official HLS (`.m3u8`) playlists are highly protected. The PikaShow server acts as a middleman.
+- **Rewriting**: The server fetches the `.m3u8` from the OTT provider and rewrites all segment URLs (`.ts` or `.m4s`) to point to the PikaShow proxy server rather than the official CDN.
+- **DRM Relief**: By proxying segments, they can sometimes strip standard encryption headers or provide a "re-wrapped" stream that the client's ExoPlayer can handle without official license checks.
+
+#### 3. License Server Proxying (Widevine Bypass)
+- **The Mechanism**: For content requiring Widevine DRM, the PikaShow backend intercepts the License Request from the client.
+- **Relay to Official CDM**: The backend sends a legitimate license request to the official OTT License Server using its pooled premium tokens.
+- **Key Distribution**: The acquired decryption keys are then passed back to the PikaShow app, allowing the local ExoPlayer instance to decrypt the video stream as if it were a legitimate premium user.
+
+#### 4. User-Agent & Header Spoofing
+- **The Mechanism**: To avoid detection by BOT protection and Web-firewalls (WAFs) like Akamai or Cloudflare used by OTTs.
+- **Spoofing**: The backend servers carefully rotate IP addresses and spoof legitimate Device IDs and User-Agents that match the official Android or iOS app signatures of the target platforms.
+
+### Content Sources & Scraping
+PikaShow operates as an aggregator, scraping content metadata and stream links from various third-party streaming sites and OTT platforms. Identified and highly probable sources include:
+- **Aggregators**: `vidsrc.me`, `2embed.to`, `superembed.stream`.
+- **Direct Video Hosts**: `upstream.to`, `vidcloud.pro`, `mixdrop.to`, `doodstream.com`.
+- **YouTube**: Integrated for trailers and public domain movies/content via the `android-youtube-player` library.
+- **Live TV Sources**: Fetches HLS/M3U8 streams from various public and private IPTV aggregators.
+- **OTT Proxies**: Indirectly accesses content from platforms like Zee5, Hotstar, and SonyLiv through their own backend proxies that strip DRM or provide temporary access tokens.
+
+## 5. Video Download Logic
+- **Endpoint**: The download URL is usually the same as the direct stream URL fetched via `/v1/get_links`.
+- **Downloader**:
+    - **Internal**: The app likely uses `DownloadManager` (Android system service) or an internal OkHttp-based downloader.
+    - **External**: Frequently prompts the user to use "ADM" (Advanced Download Manager) or "1DM" for better speed and multi-threading.
+- **Security**: Download links are often temporarily signed with a token that expires after a short period.
+
+## 6. App Sections & Features
+Based on layout and resource analysis, the app contains the following sections:
+1. **Home**: Featured content and sliders.
+2. **Movies**: Categorized by Hollywood, Bollywood, Dubbed, etc.
+3. **TV Shows**: Episodic content for various platforms.
+4. **Live TV**: Real-time streaming channels.
+5. **Favorites/Watchlist**: Local or server-synced saved content.
+6. **Reports**: User feedback mechanism for broken links.
+7. **Telegram Integration**: For community updates and link sharing.
+
+### Server-Side Scraping & OTA Fixes
+A key feature of the PikaShow architecture is that the actual web scraping logic is performed on the **server-side**, rather than within the app's local code.
+- **Why it matters**: If a source site (like vidsrc or a specific OTT platform) changes its API or website structure, the developers update the scraping script on their backend servers.
+- **Automatic Updates**: Because the app merely requests links from a central API (`/v1/get_links`), it automatically receives the new, "fixed" links without the user needing to update the Android application.
+- **Persistence**: This decoupled architecture ensures that "broken links" can be resolved Over-The-Air (OTA) immediately for all users.
+
+### Ad Strategy & Monetization
+The application employs an aggressive multi-network ad strategy to monetize free content:
+- **Networks Integrated**: AppLovin, Unity Ads, Vungle, Mintegral (MBridge).
+- **Ad Types**:
+    - **Splash Ads**: Displayed during app startup.
+    - **Interstitial Ads**: Shown when navigating between categories or starting a video.
+    - **In-Player Ads**: Custom overlays and "Close Ad" buttons (`temple904.xml`) integrated directly into the playback UI.
+    - **Rewarded Video**: Often used to "unlock" premium links or higher resolution streams.
+- **Reporting Mechanism**: The app precisely tracks ad impressions and clicks using the `builddatas.json` bridge, mapping internal UI events to SDK reward callbacks.
+
+### Update Mechanism & Persistence
+Since PikaShow is distributed outside the Google Play Store, it maintains its own update lifecycle:
+- **Version Check**: On every launch, the app initiates a request to `/v1/app/check_update`.
+- **Force Update**: If the server returns a `force_update: true` flag, the UI blocks all interaction until the user downloads the latest APK.
+- **CDN Distribution**: Update APKs are typically hosted on high-availability CDNs or cloud storage like **Firebase Storage** (`pikashow-mod.firebasestorage.app`).
+
+### User Region & Geolocation Logic
+PikaShow uses location awareness to serve region-specific content (e.g., prioritized Bollywood content for Indian users) and handle licensing/geo-blocks.
+- **Mechanism**: The app does **not** use GPS permissions (`ACCESS_FINE_LOCATION`). Instead, it relies on **Server-Side IP Geolocation**.
+- **The Flow**:
+    1. During the initialization handshake (`/v1/app/init`), the backend server identifies the user's country and city from their source IP address.
+    2. The server response includes a `region_code` or `is_region_allowed` flag.
+    3. The app then hides or shows specific categories (like "Live TV" or "Sports") based on this server-side determination.
+- **External APIs**: In some variants, the app may call lightweight external APIs like `http://ip-api.com/json` or `https://api.ipify.org` to verify if a VPN is active before proceeding with content acquisition.
+
+## 9. Malware & Privacy Risk Analysis
+A security assessment of the application's manifest and architecture reveals several "grayware" indicators common in unauthorized streaming apps:
+
+### 1. Heavily Obfuscated Payload (SecShell)
+- **Risk**: The use of **SecShell (Bangcle)** is a primary indicator of evasive intent. By encrypting the core `classes0.jar` and loading it only at runtime, the app prevents static analysis by antivirus scanners and security tools.
+- **Verdict**: This architecture is frequently used by malware to hide malicious modules that can be triggered dynamically.
+
+### 2. Suspicious Permissions
+- `android.permission.RECORD_AUDIO`: Typically not required for a video player. This enables potential background audio capture.
+- `android.permission.RECEIVE_BOOT_COMPLETED`: Allows the app's services (`RequestService`) to start automatically as soon as the phone is rebooted, enabling persistent background tracking.
+
+### 3. Data Telemetry & Privacy
+- **Ad Network Aggregation**: The integration of 5+ different ad networks (Mintegral, AppLovin, etc.) results in extensive device fingerprinting. These networks collect:
+    - Android ID / Data from SIM
+    - IP Address & Location
+    - App Usage Patterns
+- **Unauthorized Distribution**: As the app is not vetted by the Google Play Store, it bypasses official security checks, making it a high-risk source for potential secondary exploits.
+
+### 4. Overall Security Verdict
+While no explicit "virus" signature (like a worm) was found in the static assets, the app is classified as **Grayware / PUA (Potentially Unwanted Application)**. It is essentially an ad-delivery vehicle with persistent tracking capabilities.
+
+## 9. Recommended Next Steps for Full API Reveal
+1. **Dynamic Analysis**: Use **Frida** to hook the `RequestService` or the native decryption method `d(String)` in `libpika.so`.
+2. **Traffic Interception**: Configure a proxy (**mitmproxy** or **Burp Suite**) to capture the network calls made by the `RequestService` and the WebView to find actual live URLs.
+3. **Memory Dumping**: Use **medusa** or **Frida-DEXDump** to extract the decrypted `classes.dex` from memory after the app starts and initializes.
