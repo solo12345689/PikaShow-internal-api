@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Next.js Dashboard
+dashboard/node_modules/
+dashboard/.next/
+dashboard/next-env.d.ts
+dashboard/tsconfig.tsbuildinfo

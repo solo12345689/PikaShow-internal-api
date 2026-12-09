@@ -1,0 +1,384 @@
+{
+  "tv": [
+    {
+      "s": 31,
+      "t": "DD News",
+      "url": "https://www.youtube.com/embed/llE9XzYrYBs?autoplay=1&?sinku",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://i.imgur.com/cyO2KQw_d.webp?maxwidth=640&shape=thumb&fidelity=medium"
+    },
+    {
+      "s": 1004,
+      "t": "NDTV Profit",
+      "url": "https://dai.google.com/linear/hls/event/QuU6z3GSTDaXuLL9Hs5A5Q/master.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://i-cdn-0.lop3sdisdq5.com/images/4.png"
+    },
+    {
+      "s": 1003,
+      "t": "India Today",
+      "url": "https://feeds.intoday.in/hltapps/api/master.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://i-cdn-0.lop3sdisdq5.com/images/3.png"
+    },
+    {
+      "s": 1002,
+      "t": "Republic Bharat",
+      "url": "https://vg-republictvlive.akamaized.net/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/vglive-sk-275673/main.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://i-cdn-0.lop3sdisdq5.com/images/2.png"
+    },
+    {
+      "s": 1001,
+      "t": "India TV",
+      "url": "https://pl-indiatvnews.akamaized.net/out/v1/db79179b608641ceaa5a4d0dd0dca8da/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://i-cdn-0.lop3sdisdq5.com/images/1.png"
+    },
+    {
+      "s": 36,
+      "t": "NDTV 24x7",
+      "url": "https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/ndtv24x7master.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "Lavf53.32.100/2.0.0 (Linux;Android 7.1.2) ExoPlayerLib/2.10.2",
+      "c": "https://cdn-icons-png.flaticon.com/512/2644/2644746.png"
+    },
+    {
+      "s": 38,
+      "t": "NDTV",
+      "url": "https://ndtvindiaelemarchana.akamaized.net/hls/live/2003679/ndtvindia/ndtvindiamaster.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://cdn-icons-png.flaticon.com/512/2644/2644746.png"
+    },
+    {
+      "s": 40,
+      "t": "AAJ TAK",
+      "url": "https://feeds.intoday.in/aajtak/api/master.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "Lavf53.32.100/2.0.0 (Linux;Android 7.1.2) ExoPlayerLib/2.10.2",
+      "c": "https://i.imgur.com/BNpkUqr_d.webp?maxwidth=640&shape=thumb&fidelity=medium"
+    },
+    {
+      "s": 41,
+      "t": "DD National",
+      "url": "https://www.youtube.com/live/piIKm5MN58c?sinku",
+      "r": "メこヽしヺ〝ウ〈ヹげルげヺあ・〞タ〔ケ〞セ〉リかユげロぞリたェぉレこウくュごウ【セ〗ヹ〉ヤしロ〘ムぉロあヱ〉ヤ〔ー〟",
+      "l": "",
+      "ca": 0,
+      "a": "https://cdn-icons-png.flaticon.com/512/7037/7037815.png",
+      "c": "https://cdn-icons-png.flaticon.com/512/3899/3899600.png"
+    },
+    {
+      "s": 15,
+      "t": "EuroSports",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/europesports-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/15/20eb4c9816512f3e169180ffdc546f47.jpg"
+    },
+    {
+      "s": 25,
+      "t": "Zee TV HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/zeetv-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/25/d41be270d73a04627cd3d67d14bb0b50.jpg"
+    },
+    {
+      "s": 30,
+      "t": "ABP News India",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/abp-news/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/30/3d71d1e516a5e2bdb534f69e9b485871.jpg"
+    },
+    {
+      "s": 100031,
+      "t": "Star Sports 2 Telugu HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-2-telugu-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/31/5598b427005e1e8550558dc504aa2a8e.jpg"
+    },
+    {
+      "s": 32,
+      "t": "Star Sports 2 Tamil HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-2-tamil-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/32/b889b891ea2f67cbfac6e92a3ec664b5.jpg"
+    },
+    {
+      "s": 34,
+      "t": "Cartoon Network HD+ Hindi",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/cartoon-network/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/34/ee9196cfebb8f8dc15f0b53b75b138bb.jpg"
+    },
+    {
+      "s": 35,
+      "t": "Pogo Hindi",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/pogo-hindi/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/35/cd1670f30605ebd8a2d1fd0fbf1febb3.jpg"
+    },
+    {
+      "s": 100036,
+      "t": "Star Sports 2 Kannada",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-2-kannada/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/36/b6d342b9d91dad06387a7e620033a7a8.jpg"
+    },
+    {
+      "s": 43,
+      "t": "Star Sports 1 Telugu HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-1-telugu-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/43/723542549ee9914cee6c1c081484bc24.jpg"
+    },
+    {
+      "s": 44,
+      "t": "Star Sports 1 Kannada",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-1-kannada/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/44/a564d00646866283ea72f01d76af50d3.jpg"
+    },
+    {
+      "s": 45,
+      "t": "Star Sports Select 2 HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-select-2-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/45/4242f1d69a97fe9cde15e94bc132d45d.jpg"
+    },
+    {
+      "s": 47,
+      "t": "Star Sports Select 1 HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-select-1-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/47/03d47a81c3a843747539c31d322e9924.jpg"
+    },
+    {
+      "s": 48,
+      "t": "India Today HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/india-today-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/48/c16bd108efd12f81584407a7c05a4fac.jpg"
+    },
+    {
+      "s": 49,
+      "t": "A Sports HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/a-sports-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/49/6d3eb83a16fa0ca01809af9ff1cee7f0.jpg"
+    },
+    {
+      "s": 51,
+      "t": "Star Sports 2 English",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-2-english/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/51/79d3fc7b8ba10790be376dfaa9741ca4.jpg"
+    },
+    {
+      "s": 52,
+      "t": "Star Plus",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-plus-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/52/f203742eb42cc968ae523166e86a264c.jpg"
+    },
+    {
+      "s": 53,
+      "t": "STAR Sports 1 HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-1-english-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/53/676c534c605c5ef85b48bd4627a880c4.jpg"
+    },
+    {
+      "s": 54,
+      "t": "Star Bharat HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-bharat-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/54/13cc0641742be5cf3e46d9d2ad109483.jpg"
+    },
+    {
+      "s": 55,
+      "t": "Star Sports 1 Tamil HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-1-tamil-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/55/b048a3af674fb4d0488f375ec6e12eb8.jpg"
+    },
+    {
+      "s": 61,
+      "t": "Colors HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/colors-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/61/b60a74da47136e04294cd9050b69dd45.jpg"
+    },
+    {
+      "s": 62,
+      "t": "Willow Cricket",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/willow-cricket-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/62/2f171c5b10213ee804a3619a553f4ba0.jpg"
+    },
+    {
+      "s": 66,
+      "t": "Sony Ten 2 HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/sony-ten-2-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/66/99ce9ef51f4b67acd7e896dbe1247857.jpg"
+    },
+    {
+      "s": 68,
+      "t": "Star Sports 3 English",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-3/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/68/ef0b52ad7c068087a3b2d18d971e773e.png"
+    },
+    {
+      "s": 70,
+      "t": "Sony Ten 5 HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/sony-ten-5-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/70/f0bf51affc417a34c20e4f931a95ad35.jpg"
+    },
+    {
+      "s": 72,
+      "t": "Sony Ten 1 HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/sony-ten-1-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/72/4ee3f4e5f806e1fba4b0bdd3cf08fc4d.jpg"
+    },
+    {
+      "s": 73,
+      "t": "Star Sports 2 Hindi HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-2-hindi-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/73/ef92782f8c961905fd83bbd9987c987c.jpg"
+    },
+    {
+      "s": 76,
+      "t": "Star Sports 1 Hindi HD",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/star-sports-1-hindi-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/76/eb19a8f6167539822f1df27848fff91b.jpg"
+    },
+    {
+      "s": 77,
+      "t": "BiggBoss 24x7 Live",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/bigg-boss/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/77/0fef5d3cf9827e9dc53aa50d1ab41727.jpg"
+    },
+    {
+      "s": 78,
+      "t": "Sony Ten 3 Hindi",
+      "url": "https://cdn.buzogezapimuyoku.cc/live/sony-ten-3-hd/index.m3u8",
+      "r": "",
+      "l": "",
+      "ca": 3,
+      "a": "",
+      "c": "https://img.elochkaigolochla.com/340-500/Images/Broadcasts/Poster/78/3d5b5f198f57917e0e1f91cb2291bdfd.jpg"
+    }
+  ]
+}
